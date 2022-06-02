@@ -1,258 +1,189 @@
 <!DOCTYPE html>
+<!doctype html>
 <html>
-  <head>
-    <style>
-      #my_Canvas {
-        border: 5px dotted blue;
-      }
-    </style>
-  </head>
+   <head>
+      <style>
+         #my_Canvas{border: 5px dotted blue}
+      </style>
+   </head>
+  
+   <body>
+      <canvas width = "500" height = "500" id = "my_Canvas"></canvas>
+     
 
-  <body>
-    <canvas width="500" height="500" id="my_Canvas"></canvas>
-
-    <!-- verte4x Shader -->
-    <script id="vertex-shader" type="x-shader/x-vertex">
-      #version 300 es
-      precision mediump float;
-
-      in vec3 aCoordinates;
-
-      void main(void) {
-        gl_Position = vec4(aCoordinates, 1.0);
-        gl_PointSize = 10.0;
-      }
+     <!-- verte4x Shader -->
+     <script id="vertex-shader" type="x-shader/x-vertex">
+         #version 300 es
+         precision mediump float;
+         
+         in vec3 aCoordinates;
+          
+         void main(void) {
+           gl_Position = vec4(aCoordinates, 1.0);
+           gl_PointSize = 10.0;
+         }
     </script>
 
-    <!-- fragment Shader -->
+     
+     <!-- fragment Shader -->
     <script id="fragment-shader" type="x-shader/x-fragment">
         #version 300 es
         precision mediump float;
-
+        
         uniform vec4 uColor;
-
+        
         out vec4 fragColor;
-
+        
         void main(void) {
           fragColor = uColor;
       }
     </script>
+     
 
-    <script>
-      var canvas;
-      var colorLocation;
-      var vertex_buffer;
-      var time_old;
-      var prevTouchY;
+     <script>
 
-      var ball = {
-        x: -0.5,
-        y: -0.3,
-        width: 0.1,
-        height: 0.1,
-        color: [0, 0, 1, 1],
-        speedX: 0.01,
-        speedY: 0.02,
-      };
+       var canvas;
+       var colorLocation;
+       var vertex_buffer;
+       var time_old;
+       
+       var ball = {
+         'x': -0.5, 'y': -0.3, 
+         'width': 0.1, 'height': 0.1,
+         'color':[0,0,1,1],
+         'speedX':0.01, 'speedY': 0.02
+       };
+       
+      
+       
+       function render(time) {
+         
+         //console.log("speed = "+ball.speed[0]);
+         
+         // Clear the canvas
+         gl.clearColor(0.6, 0.4, 0.5, 1.0);
+         gl.clear(gl.COLOR_BUFFER_BIT);
 
-      var player1 = {
-        x: -0.8,
-        y: -0.3,
-        width: 0.1,
-        height: 0.4,
-        color: [1, 1, 1, 1],
-        movement: 0, // 1:subiendo; 0:quieto; -1:bajando
-      };
+          // Set the view port
+         gl.viewport(0,0,canvas.width,canvas.height);
+         
+         // Bind vertex buffer object
+         gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer);
+         
+        var x1 = ball.x;
+        var x2 = ball.x + ball.width;
+        var y1 = ball.y;
+        var y2 = ball.y + ball.height;
 
-      // recogemos las teclas
-      function onKeyDown(key) {
-        switch (key.keyCode) {
-          // up arrow
-          case 38: {
-            player1.movement = 1;
-            player1.color = [1, 0, 0, 1];
-            break;
-          }
-          // down arrow
-          case 40: {
-            player1.movement = -1;
-            player1.color = [0, 1, 0, 1];
-            break;
-          }
-        }
-      }
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+           x1, y1,
+           x2, y1,
+           x1, y2,
+           x2, y2]), gl.STATIC_DRAW);
 
-      function onKeyUp(key) {
-        player1.movement = 0;
-        player1.color = [1, 1, 1, 1];
-      }
-
-      // eventos en el móvil
-      function onTouchStart(e) {
-        touchobj = e.changedTouches[0]; // reference first touch point
-        prevTouchY = parseInt(touchobj.clientY); // get Y coord of touch point
-      }
-
-      function onTouchMove(e) {
-        touchobj = e.changedTouches[0]; // reference first touch point for this event
-        touchY = parseInt(touchobj.clientY);
-        difY = touchY - prevTouchY;
-        player1.movement = -difY * 0.1;
-        prevTouchY = touchY;
-        player1.color = [0, 0, 0, 1];
-      }
-
-      function onTouchEnd(e) {
-        player1.movement = 0;
-        player1.color = [1, 1, 1, 1];
-      }
-
-      function render(time) {
-        //console.log("movement = " + player1_movement);
-
-        // Clear the canvas
-        gl.clearColor(0.6, 0.4, 0.5, 1.0);
-        gl.clear(gl.COLOR_BUFFER_BIT);
-
-        // Set the view port
-        gl.viewport(0, 0, canvas.width, canvas.height);
-
-        // Bind vertex buffer object
-        gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer);
-
-        // pintamos pelota
-        x1 = ball.x;
-        x2 = ball.x + ball.width;
-        y1 = ball.y;
-        y2 = ball.y + ball.height;
-        arrayF = new Float32Array([x1, y1, x2, y1, x1, y2, x2, y2]);
-        gl.bufferData(gl.ARRAY_BUFFER, arrayF, gl.STATIC_DRAW);
-        delete arrayF;
+        // Set a random color.
         gl.uniform4fv(colorLocation, ball.color);
+           
+        // Draw the triangle
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-        // pintamos player1
-        x1 = player1.x;
-        x2 = player1.x + player1.width;
-        y1 = player1.y;
-        y2 = player1.y + player1.height;
-        arrayF = new Float32Array([x1, y1, x2, y1, x1, y2, x2, y2]);
-        gl.bufferData(gl.ARRAY_BUFFER, arrayF, gl.STATIC_DRAW);
-        delete arrayF;
-        gl.uniform4fv(colorLocation, player1.color);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+         // Unbind the buffer
+         gl.bindBuffer(gl.ARRAY_BUFFER, null);
+         
+         // animamos la pelota
+         ball.x += ball.speedX;
+         ball.y += ball.speedY;
+         
+         // miramos rebote
+         if (ball.y + ball.height >= 1) ball.speedY *= -1;
+         if (ball.y <=-1) ball.speedY *= -1;
+         if (ball.x + ball.width >= 1) ball.speedX *= -1;
+         if (ball.x <=-1) ball.speedX *= -1;
+               
+         // empezamos bucle animación
+         window.requestAnimationFrame(render);
+       }
+       
+       
+       function init() {
+         
+         /*================Creating a canvas=================*/
+         canvas = document.getElementById('my_Canvas');
+         gl = canvas.getContext('webgl2'); 
 
-        // Unbind the buffer
-        gl.bindBuffer(gl.ARRAY_BUFFER, null);
+         /*==========Defining and storing the geometry=======*/
 
-        // animamos la pelota
-        ball.x += ball.speedX;
-        ball.y += ball.speedY;
+         // Create an empty buffer object to store the vertex buffer
+         vertex_buffer = gl.createBuffer();
+         /*=========================Shaders========================*/
 
-        // miramos rebote
-        if (ball.y + ball.height >= 1) ball.speedY *= -1;
-        if (ball.y <= -1) ball.speedY *= -1;
-        if (ball.x + ball.width >= 1) ball.speedX *= -1;
-        if (ball.x <= -1) ball.speedX *= -1;
+         // Create a vertex shader object
+         var vertShader = gl.createShader(gl.VERTEX_SHADER);
 
-        // movemos el player
-        player1.y += player1.movement * 0.02;
+         // Attach vertex shader source code
+         var script = document.getElementById('vertex-shader');
+         var shaderString = script.text.trim();
+         gl.shaderSource(vertShader, shaderString);
 
-        // empezamos bucle animación
-        window.requestAnimationFrame(render);
-      }
+         // Compile the vertex shader
+         gl.compileShader(vertShader);
 
-      function init() {
-        /*================Creating a canvas=================*/
-        canvas = document.getElementById("my_Canvas");
-        gl = canvas.getContext("webgl2");
+         // Create fragment shader object
+         var fragShader = gl.createShader(gl.FRAGMENT_SHADER);
 
-        // read keyboard
+         // Attach fragment shader source code
+         script = document.getElementById('fragment-shader');
+         shaderString = script.text.trim();
+         gl.shaderSource(fragShader, shaderString);
 
-        /*==========Defining and storing the geometry=======*/
+         // Compile the fragmentt shader
+         gl.compileShader(fragShader);
 
-        // Create an empty buffer object to store the vertex buffer
-        vertex_buffer = gl.createBuffer();
-        /*=========================Shaders========================*/
+         // Create a shader program object to store
+         // the combined shader program
+         var shaderProgram = gl.createProgram();
 
-        // Create a vertex shader object
-        var vertShader = gl.createShader(gl.VERTEX_SHADER);
+         // Attach a vertex shader
+         gl.attachShader(shaderProgram, vertShader); 
 
-        // Attach vertex shader source code
-        var script = document.getElementById("vertex-shader");
-        var shaderString = script.text.trim();
-        gl.shaderSource(vertShader, shaderString);
+         // Attach a fragment shader
+         gl.attachShader(shaderProgram, fragShader);
 
-        // Compile the vertex shader
-        gl.compileShader(vertShader);
+         // Link both programs
+         gl.linkProgram(shaderProgram);
 
-        // Create fragment shader object
-        var fragShader = gl.createShader(gl.FRAGMENT_SHADER);
+         // Use the combined shader program object
+         gl.useProgram(shaderProgram);
 
-        // Attach fragment shader source code
-        script = document.getElementById("fragment-shader");
-        shaderString = script.text.trim();
-        gl.shaderSource(fragShader, shaderString);
+         /*======== Associating shaders to buffer objects ========*/
 
-        // Compile the fragmentt shader
-        gl.compileShader(fragShader);
+         // Bind appropriate array buffer to it
+         gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer);
+         
+         // look up uniform locations
+         colorLocation = gl.getUniformLocation(shaderProgram, "uColor");
+         
+         // Get the attribute location
+         var coord = gl.getAttribLocation(shaderProgram, "aCoordinates");
 
-        // Create a shader program object to store
-        // the combined shader program
-        var shaderProgram = gl.createProgram();
+         // Point an attribute to the currently bound VBO
+         gl.vertexAttribPointer(coord, 2, gl.FLOAT, false, 0, 0);
 
-        // Attach a vertex shader
-        gl.attachShader(shaderProgram, vertShader);
+         // Enable the attribute
+         gl.enableVertexAttribArray(coord);
+         
+         // Unbind the buffer
+         gl.bindBuffer(gl.ARRAY_BUFFER, null);
+         
+         /*============== render scene =======*/
+         time_old = 0;
+         render(time_old);
+       }
+       
+       // Call init once the document has loaded
+       window.onload = init;
 
-        // Attach a fragment shader
-        gl.attachShader(shaderProgram, fragShader);
-
-        // Link both programs
-        gl.linkProgram(shaderProgram);
-
-        // Use the combined shader program object
-        gl.useProgram(shaderProgram);
-
-        /*======== Associating shaders to buffer objects ========*/
-
-        // Bind appropriate array buffer to it
-        gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer);
-
-        // look up uniform locations
-        colorLocation = gl.getUniformLocation(shaderProgram, "uColor");
-
-        // Get the attribute location
-        var coord = gl.getAttribLocation(shaderProgram, "aCoordinates");
-
-        // Point an attribute to the currently bound VBO
-        gl.vertexAttribPointer(coord, 2, gl.FLOAT, false, 0, 0);
-
-        // Enable the attribute
-        gl.enableVertexAttribArray(coord);
-
-        // Unbind the buffer
-        gl.bindBuffer(gl.ARRAY_BUFFER, null);
-
-        /*============== render scene =======*/
-        time_old = 0;
-        render(time_old);
-
-        // Invoke `processKey` on the `onkeydown` event
-        document.onkeydown = onKeyDown;
-        document.onkeyup = onKeyUp;
-
-        // listeners para los eventos en el movil
-        document.ontouchmove = onTouchMove;
-        document.ontouchstart = onTouchStart;
-        document.ontouchend = onTouchEnd;
-      }
-
-      // Call init once the document has loaded
-      window.onload = init;
-    </script>
-
-    <div id="info">
-      <p>Use arrows keys (up, down) to move the player</p>
-    </div>
-  </body>
+     </script>
+   
+   </body>
 </html>
