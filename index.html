@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <!doctype html>
 <html>
    <head>
@@ -41,80 +40,37 @@
      
 
      <script>
-
-       var canvas;
-       var colorLocation;
-       var vertex_buffer;
-       var time_old;
-       
-       var ball = {
-         'x': -0.5, 'y': -0.3, 
-         'width': 0.1, 'height': 0.1,
-         'color':[0,0,1,1],
-         'speedX':0.01, 'speedY': 0.02
-       };
-       
-      
-       
-       function render(time) {
-         
-         //console.log("speed = "+ball.speed[0]);
-         
-         // Clear the canvas
-         gl.clearColor(0.6, 0.4, 0.5, 1.0);
-         gl.clear(gl.COLOR_BUFFER_BIT);
-
-          // Set the view port
-         gl.viewport(0,0,canvas.width,canvas.height);
-         
-         // Bind vertex buffer object
-         gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer);
-         
-        var x1 = ball.x;
-        var x2 = ball.x + ball.width;
-        var y1 = ball.y;
-        var y2 = ball.y + ball.height;
-
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
-           x1, y1,
-           x2, y1,
-           x1, y2,
-           x2, y2]), gl.STATIC_DRAW);
-
-        // Set a random color.
-        gl.uniform4fv(colorLocation, ball.color);
-           
-        // Draw the triangle
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-
-         // Unbind the buffer
-         gl.bindBuffer(gl.ARRAY_BUFFER, null);
-         
-         // animamos la pelota
-         ball.x += ball.speedX;
-         ball.y += ball.speedY;
-         
-         // miramos rebote
-         if (ball.y + ball.height >= 1) ball.speedY *= -1;
-         if (ball.y <=-1) ball.speedY *= -1;
-         if (ball.x + ball.width >= 1) ball.speedX *= -1;
-         if (ball.x <=-1) ball.speedX *= -1;
-               
-         // empezamos bucle animación
-         window.requestAnimationFrame(render);
-       }
-       
        
        function init() {
          
          /*================Creating a canvas=================*/
-         canvas = document.getElementById('my_Canvas');
+         var canvas = document.getElementById('my_Canvas');
          gl = canvas.getContext('webgl2'); 
 
          /*==========Defining and storing the geometry=======*/
 
+         var vertices = [
+           -0.5,0.5,
+           0.0,0.5,
+           -0.25,0.25, 
+         ];
+
          // Create an empty buffer object to store the vertex buffer
-         vertex_buffer = gl.createBuffer();
+         var vertex_buffer = gl.createBuffer();
+
+         // Bind appropriate array buffer to it
+         gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer);
+
+         // Pass the vertex data to the buffer
+         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), 
+                       gl.STATIC_DRAW);
+         
+         // Creates a rectangle and insert data in the buffer
+         //setRectangle(gl, -0.2, 0.4, 0.3, 0.4);
+
+         // Unbind the buffer
+         gl.bindBuffer(gl.ARRAY_BUFFER, null);
+
          /*=========================Shaders========================*/
 
          // Create a vertex shader object
@@ -157,12 +113,13 @@
 
          /*======== Associating shaders to buffer objects ========*/
 
-         // Bind appropriate array buffer to it
-         gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer);
-         
+
          // look up uniform locations
-         colorLocation = gl.getUniformLocation(shaderProgram, "uColor");
-         
+         var colorLocation = gl.getUniformLocation(shaderProgram, "uColor");
+
+         // Bind vertex buffer object
+         gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer);
+
          // Get the attribute location
          var coord = gl.getAttribLocation(shaderProgram, "aCoordinates");
 
@@ -171,13 +128,27 @@
 
          // Enable the attribute
          gl.enableVertexAttribArray(coord);
-         
+
          // Unbind the buffer
          gl.bindBuffer(gl.ARRAY_BUFFER, null);
+
+         /*============= Drawing the primitive ===============*/
+
+         // Set a random color.
+         gl.uniform4f(colorLocation, 0, 1, 0, 1);
+
+         // Clear the canvas
+         gl.clearColor(0.6, 0.4, 0.5, 1.0);
+
+         // Clear the color buffer bit
+         gl.clear(gl.COLOR_BUFFER_BIT);
+
+         // Set the view port
+         gl.viewport(0,0,canvas.width,canvas.height);
+
+         // Draw the triangle
+         gl.drawArrays(gl.POINTS, 0, 3);
          
-         /*============== render scene =======*/
-         time_old = 0;
-         render(time_old);
        }
        
        // Call init once the document has loaded
