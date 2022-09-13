@@ -12,21 +12,15 @@
       <canvas width = "300" height = "500" id = "my_Canvas"></canvas>
      
 
-   <!-- verte4x Shader -->
+   <!-- vertex Shader -->
    <script id="vertex-shader" type="x-shader/x-vertex">
-   
        #version 300 es
        precision mediump float;
 
-
        in vec2 aCoordinates;
 
-
        void main(void) {
-       
-         gl_Position = vec4(aCoordinates, 0, 1);
-       
-       
+         gl_Position = vec4(aCoordinates, 0, 1);           
          gl_PointSize = 10.0;
        }
        
@@ -77,7 +71,7 @@
        // Unbind the buffer
        gl.bindBuffer(gl.ARRAY_BUFFER, null);
 
-       /*=========================Shaders========================*/
+       /*========== STEP 3: Create and compile shaders ==========*/
 
        // Create a vertex shader object
        var vertShader = gl.createShader(gl.VERTEX_SHADER);
