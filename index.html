@@ -111,7 +111,7 @@
        // Use the combined shader program object
        gl.useProgram(shaderProgram);
 
-       /*======== Associating shaders to buffer objects ========*/
+       /*======== STEP 4: Associating shaders to buffer objects ========*/
 
        // look up uniform locations
        var colorLocation = gl.getUniformLocation(shaderProgram, "uColor");
@@ -131,7 +131,7 @@
        // Unbind the buffer
        gl.bindBuffer(gl.ARRAY_BUFFER, null);
 
-       /*============= Drawing the primitive ===============*/
+       /*========= STEP 5: Drawing the primitive ===============*/
 
        // Set a random color.
        gl.uniform4f(colorLocation, 0, 1, 0, 1);
