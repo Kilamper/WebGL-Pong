@@ -44,6 +44,10 @@
 
    <script>
      
+     var canvas;
+     var colorLoc;
+     var vertexBuffer;
+     
      /*//contexto 2D tradicional
      var canvas = document.getElementById('my_Canvas');
      var context = canvas.getContext('2d');
@@ -64,7 +68,7 @@
      function init() {
        
        // ============ STEP 1: Creating a canvas=================
-       var canvas = document.getElementById('my_Canvas');
+       canvas = document.getElementById('my_Canvas');
        gl = canvas.getContext('webgl2'); 
 
        //======= STEP 2: Defining and storing the geometry=======
@@ -77,7 +81,7 @@
        ];
 
        // Create an empty buffer object to store the vertex buffer
-       var vertex_buffer = gl.createBuffer();
+       vertex_buffer = gl.createBuffer();
 
        // Bind appropriate array buffer to it
        gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer); 
@@ -134,7 +138,7 @@
        var coordLocation = gl.getAttribLocation(shaderProgram, "aCoordinates");
      
        // obtener la location del color
-       var colorLoc = gl.getUniformLocation(shaderProgram, "uColor");
+       colorLoc = gl.getUniformLocation(shaderProgram, "uColor");
 
        // Point an attribute to the currently bound VBO
        gl.vertexAttribPointer(coordLocation, 2, gl.FLOAT, false, 0, 0);
@@ -145,11 +149,14 @@
        // Unbind the buffer
        gl.bindBuffer(gl.ARRAY_BUFFER, null);
 
-      render();
+      time=0;
+      render(time);
     
      }
      
-     function render() {
+     function render(time) {
+       console.log('tiempo='+time);
+       
           //========= STEP 5: Drawing the primitive ===============
 
        // Clear the canvas
@@ -175,7 +182,7 @@
        
        gl.bindBuffer(gl.ARRAY_BUFFER, null);
        
-       window.re
+       window.requestAnimationFrame(render);
      }
      
      window.onload =init;
