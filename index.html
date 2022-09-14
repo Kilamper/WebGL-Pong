@@ -51,8 +51,9 @@
      context.fillStyle = 'red'
      context.fillText('Hola Mundo',20,70);*/
      
-
-
+     
+     function init() {
+       
        // ============ STEP 1: Creating a canvas=================
        var canvas = document.getElementById('my_Canvas');
        gl = canvas.getContext('webgl2'); 
@@ -71,9 +72,18 @@
 
        // Bind appropriate array buffer to it
        gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer);
+       
+       x = 0.2;
+       y = -0.4;
+       w = 0.5;
+       h = 0.8;
+       
+       /*v =new Float32Array(x,y+h,x+w,y+h,x,y,
+                           x,y,x+w,y+h,x+w,y);*/
+       v = new Float32Array([0.2,0.0]);
 
        // Pass the vertex data to the buffer
-       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), 
+       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(0.8,0.0), 
                      gl.STATIC_DRAW);
 
        // Unbind the buffer
@@ -153,7 +163,10 @@
        gl.uniform4f(colorLoc,0,1,0,1);
 
        // Draw the triangle
-       gl.drawArrays(gl.POINTS, 0, 4);
+       gl.drawArrays(gl.POINTS, 0, 6);
+     }
+     
+     window.onload =init;
           
 
    </script>
