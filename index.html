@@ -32,25 +32,30 @@
       #version 300 es
       precision mediump float;
 
-      uniform vec4 uColor;
-
       out vec4 fragColor;
 
       void main(void) {
-        fragColor = uColor;
+        fragColor = vec4(0,0,1,1);
     }
   </script>
      
 
    <script>
+     
+     /* //contexto 2D tradicional
+     var canvas = document.getElementById('my_Canvas');
+     var context = canvas.getContext('2d');
+     context.font = '20pt Calibri';
+     context.fillStyle = 'red'
+     context.fillText('Hola',70,70);*/
+     
 
-     function init() {
 
-       /* ============ STEP 1: Creating a canvas=================*/
+       // ============ STEP 1: Creating a canvas=================
        var canvas = document.getElementById('my_Canvas');
        gl = canvas.getContext('webgl2'); 
 
-       /*======= STEP 2: Defining and storing the geometry=======*/
+       //======= STEP 2: Defining and storing the geometry=======
 
        var vertices = [
          -0.5,0.5,
@@ -71,7 +76,7 @@
        // Unbind the buffer
        gl.bindBuffer(gl.ARRAY_BUFFER, null);
 
-       /*========== STEP 3: Create and compile shaders ==========*/
+       //========== STEP 3: Create and compile shaders ==========
 
        // Create a vertex shader object
        var vertShader = gl.createShader(gl.VERTEX_SHADER);
@@ -111,10 +116,7 @@
        // Use the combined shader program object
        gl.useProgram(shaderProgram);
 
-       /*======== STEP 4: Associating shaders to buffer objects ========*/
-
-       // look up uniform locations
-       var colorLocation = gl.getUniformLocation(shaderProgram, "uColor");
+       //======== STEP 4: Associating shaders to buffer objects ========
 
        // Bind vertex buffer object
        gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer);
@@ -131,10 +133,7 @@
        // Unbind the buffer
        gl.bindBuffer(gl.ARRAY_BUFFER, null);
 
-       /*========= STEP 5: Drawing the primitive ===============*/
-
-       // Set a random color.
-       gl.uniform4f(colorLocation, 1, 1, 0, 1);
+       //========= STEP 5: Drawing the primitive ===============
 
        // Clear the canvas
        gl.clearColor(0.6, 0.4, 0.5, 1.0);
@@ -147,20 +146,7 @@
 
        // Draw the triangle
        gl.drawArrays(gl.POINTS, 0, 3);
-
-     }
-
-     // Call init once the document has loaded
-     window.onload = init;
-     
-     
-     /*//contexto 2D tradicional
-     var canvas = document.getElementById('my_Canvas');
-     var context = canvas.getContext('2d');
-     context.font = '20pt Calibri';
-     context.fillStyle = 'red;'
-     context.fillText('Hola',70,70);*/
-     
+          
 
    </script>
    
