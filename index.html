@@ -32,7 +32,7 @@
       #version 300 es
       precision mediump float;
 
-      out vec4 fragColor;gg
+      out vec4 fragColor;
 
       void main(void) {
         fragColor = vec4(0,0,1,1);
@@ -142,7 +142,7 @@
        gl.clear(gl.COLOR_BUFFER_BIT);
 
        // Set the view port
-       gl.viewport(0,0,canvas.width,canvas.height);
+       gl.viewport(0,0,canvas.width*0.5,canvas.height);
 
        // Draw the triangle
        gl.drawArrays(gl.POINTS, 0, 3);
