@@ -9,10 +9,17 @@
    </head>
   
    <body>
-      <canvas width = "300" height = "500" id = "my_Canvas"></canvas>
+      <canvas width = "300" height = "400" id = "my_Canvas"></canvas>
      
-
-   <!-- vertex Shader -->
+     <script>
+     /* //contexto 2D tradicional
+     var canvas = document.getElementById('my_Canvas');
+     var context = canvas.getContext('2d');
+     context.font = '20pt Calibri';
+     context.fillStyle = 'red'
+     context.fillText('Hola',70,70);
+     */
+     </script><!-- vertex Shader -->
    <script id="vertex-shader" type="x-shader/x-vertex">
        #version 300 es
        precision mediump float;
@@ -25,7 +32,7 @@
        }
        
   </script>
-
+    
      
   <!-- fragment Shader -->
   <script id="fragment-shader" type="x-shader/x-fragment">
@@ -40,21 +47,16 @@
   </script>
      
 
-   <script>
-     
-     /* //contexto 2D tradicional
-     var canvas = document.getElementById('my_Canvas');
-     var context = canvas.getContext('2d');
-     context.font = '20pt Calibri';
-     context.fillStyle = 'red'
-     context.fillText('Hola',70,70);*/
-     
+ 
+     <script>
 
-
+       /*
        // ============ STEP 1: Creating a canvas=================
        var canvas = document.getElementById('my_Canvas');
        gl = canvas.getContext('webgl2'); 
+       */
      
+       /*
        //========== STEP 2: Create and compile shaders ==========
 
        // Create a vertex shader object
@@ -94,7 +96,9 @@
 
        // Use the combined shader program object
        gl.useProgram(shaderProgram);
+       */
 
+     /*
        //======== STEP 3: Create buffer objects and associate shaders ========
      
       // Create an empty buffer object to store the vertex buffer
@@ -114,7 +118,9 @@
 
        // Unbind the buffer
        gl.bindBuffer(gl.ARRAY_BUFFER, null);
+       */
 
+      /*
        //========= STEP 4: Drawing the primitive ===============
 
        // Clear the canvas
@@ -142,7 +148,7 @@
      
        // Unbind the buffer
        gl.bindBuffer(gl.ARRAY_BUFFER, null);
-          
+        */  
 
    </script>
    
