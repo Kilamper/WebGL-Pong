@@ -40,106 +40,134 @@
       precision mediump float;
 
       out vec4 fragColor;
+      
+      uniform vec4 uColor;
 
       void main(void) {
-        fragColor = vec4(0,0,1,1);
+        fragColor = uColor;
     }
   </script>
      
 
  
      <script>
-
-       // ============ STEP 1: Creating a canvas=================
-       var canvas = document.getElementById('my_Canvas');
-       var gl = canvas.getContext('webgl2');
        
-       //========== STEP 2: Create and compile shaders ==========
+       function init() {
+         // ============ STEP 1: Creating a canvas=================
+         var canvas = document.getElementById('my_Canvas');
+         var gl = canvas.getContext('webgl2');
 
-       // Create a vertex shader object
-       var vertShader = gl.createShader(gl.VERTEX_SHADER);
+         //========== STEP 2: Create and compile shaders ==========
 
-       // Attach vertex shader source code
-       var script = document.getElementById('vertex-shader');
-       var shaderString = script.text.trim();
-       gl.shaderSource(vertShader, shaderString);
+         // Create a vertex shader object
+         var vertShader = gl.createShader(gl.VERTEX_SHADER);
 
-       // Compile the vertex shader
-       gl.compileShader(vertShader);
+         // Attach vertex shader source code
+         var script = document.getElementById('vertex-shader');
+         var shaderString = script.text.trim();
+         gl.shaderSource(vertShader, shaderString);
 
-       // Create fragment shader object
-       var fragShader = gl.createShader(gl.FRAGMENT_SHADER);
+         // Compile the vertex shader
+         gl.compileShader(vertShader);
 
-       // Attach fragment shader source code
-       script = document.getElementById('fragment-shader');
-       shaderString = script.text.trim();
-       gl.shaderSource(fragShader, shaderString);
+         // Create fragment shader object
+         var fragShader = gl.createShader(gl.FRAGMENT_SHADER);
 
-       // Compile the fragmentt shader
-       gl.compileShader(fragShader);
+         // Attach fragment shader source code
+         script = document.getElementById('fragment-shader');
+         shaderString = script.text.trim();
+         gl.shaderSource(fragShader, shaderString);
 
-       // Create a shader program object to store
-       // the combined shader program
-       var shaderProgram = gl.createProgram();
+         // Compile the fragmentt shader
+         gl.compileShader(fragShader);
 
-       // Attach a vertex shader
-       gl.attachShader(shaderProgram, vertShader); 
+         // Create a shader program object to store
+         // the combined shader program
+         var shaderProgram = gl.createProgram();
 
-       // Attach a fragment shader
-       gl.attachShader(shaderProgram, fragShader);
+         // Attach a vertex shader
+         gl.attachShader(shaderProgram, vertShader); 
 
-       // Link both programs
-       gl.linkProgram(shaderProgram);
+         // Attach a fragment shader
+         gl.attachShader(shaderProgram, fragShader);
 
-       // Use the combined shader program object
-       gl.useProgram(shaderProgram);
+         // Link both programs
+         gl.linkProgram(shaderProgram);
 
-       //======== STEP 3: Create buffer objects and associate shaders ========
-     
-       // Create an empty buffer object to store the vertex buffer
-       var vertex_buffer = gl.createBuffer();
+         // Use the combined shader program object
+         gl.useProgram(shaderProgram);
 
-       // Bind vertex buffer object
-       gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer);
+         //======== STEP 3: Create buffer objects and associate shaders ========
 
-       // Get the attribute location
-       var coordLocation = gl.getAttribLocation(shaderProgram, "aCoordinates");
+         // Create an empty buffer object to store the vertex buffer
+         var vertex_buffer = gl.createBuffer();
 
-       // Point an attribute to the currently bound VBO
-       gl.vertexAttribPointer(coordLocation, 2, gl.FLOAT, false, 0, 0);
+         // Bind vertex buffer object
+         gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer);
 
-       // Enable the attribute
-       gl.enableVertexAttribArray(coordLocation);
+         // Get the attribute location
+         var coordLocation = gl.getAttribLocation(shaderProgram, "aCoordinates");
 
-       // Unbind the buffer
-       gl.bindBuffer(gl.ARRAY_BUFFER, null);
+         // Point an attribute to the currently bound VBO
+         gl.vertexAttribPointer(coordLocation, 2, gl.FLOAT, false, 0, 0);
 
-       //========= STEP 4: Create the geometry and draw ===============
-       // Clear the canvas
-       gl.clearColor(0.8, 0.4, 0.5, 1.0);
+         // Enable the attribute
+         gl.enableVertexAttribArray(coordLocation);
 
-       // Clear the color buffer bit
-       gl.clear(gl.COLOR_BUFFER_BIT);
+         // Unbind the buffer
+         gl.bindBuffer(gl.ARRAY_BUFFER, null);
 
-       // Set the view port
-       gl.viewport(0,0,canvas.width,canvas.height);
-     
-       // Bind appropriate array buffer to it
-       gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer);
-     
-       // Pass the vertex data to the buffer
-       var vertices = [
-         -0.5,0.5,
-         0.0,0.5,
-         -0.25,0.25, 
-       ];
-       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
+         // Look up uniform locations
+         var colorLocation = gl.getUniformLocation(shaderProgram, "uColor");
 
-       // Draw the triangle
-       gl.drawArrays(gl.TRIANGLES, 0, 3);
-     
-       // Unbind the buffer
-       gl.bindBuffer(gl.ARRAY_BUFFER, null);
+         // Set a random color
+         gl.uniform4f(colorLocation, 0, 1, 0, 1);
+
+         //========= STEP 4: Create the geometry and draw ===============
+         // Clear the canvas
+         gl.clearColor(0.8, 0.4, 0.5, 1.0);
+
+         // Clear the color buffer bit
+         gl.clear(gl.COLOR_BUFFER_BIT);
+
+         // Set the view port
+         gl.viewport(0,0,canvas.width,canvas.height);
+
+         // Bind appropriate array buffer to it
+         gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer);
+
+         // Pass the vertex data to the buffer
+         var vertices = [
+           -0.5,0.5,
+           0.0,0.5,
+           -0.25,0.25,
+           0.25,0.25
+         ];
+         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
+
+         // Draw the triangle
+         gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+         // Unbind the buffer
+         gl.bindBuffer(gl.ARRAY_BUFFER, null);
+       }
+       
+       // Call init once the document has loaded
+       window.onload = init
+       
+       function drawRectangle(x, y, width, height) {
+         var x1 = x;
+         var x2 = x + width;
+         var y1 = y;
+         var y2 = y + height;
+         
+         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+           x1, y1,
+           x2, y1,
+           x1, y2,
+           x
+         ]))
+       }
 
    </script>
    
