@@ -119,7 +119,14 @@
 
          // Look up uniform locations
          colorLocation = gl.getUniformLocation(shaderProgram, "uColor");
-
+         
+         y1 = 0.4;
+         
+         // Renderizamos el frame
+         render();
+       }
+       
+       function render() {
          //========= STEP 4: Create the geometry and draw ===============
          // Clear the canvas
          gl.clearColor(0.8, 0.4, 0.5, 1.0);
@@ -149,15 +156,23 @@
          // Unbind the buffer
          gl.bindBuffer(gl.ARRAY_BUFFER, null);
          */
+         y1 -= 0.01;
+         
+         if (y1 === -1.4) {
+           y1 += 0.4;
+         }
          
          // Creates a rectangle and insert data in the buffer
-         drawRectangle(-0.2, 0.4, 0.3, 0.4, [0,0,1,1]);
+         drawRectangle(-0.2, y1, 0.3, 0.4, [0,0,1,1]);
          
          // Creates a rectangle and insert data in the buffer
          drawRectangle(0.2, 0.4, 0.3, 0.4, [0,1,0,1]);
          
-         // Renderizamos el frame
+         // Unbind the buffer
+         gl.bindBuffer(gl.ARRAY_BUFFER, null);
          
+         // Empezamos bucle animación
+         window.requestAnimationFrame(render);
        }
        
        // Call init once the document has loaded
@@ -182,27 +197,6 @@
          
          // Draw rectangle (two triangles)
          gl.drawArrays(gl.TRIANGLES, 0, 6);
-       }
-       
-       function render() {
-         //=== STEP 4: Create the geometry and draw =====
-         // Clear the canvas
-         gl.clearColor(0.6, 0.4, 0.5, 1.0);
-         gl.clear(gl.COLOR_BUFFER_BIT);
-         // Set the view port
-         gl.viewport(0,0,canvas.width,canvas.height);
-
-         // Bind vertex buffer object
-         gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer);
-
-         // pintar
-         ……
-         gl.drawArrays(gl.TRIANGLES, 0, 6);
-         }
-         // Unbind the buffer
-         gl.bindBuffer(gl.ARRAY_BUFFER, null);
-         
-         console.log('mi primer programa WebGL!!')
        }
 
    </script>
