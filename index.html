@@ -121,6 +121,7 @@
          colorLocation = gl.getUniformLocation(shaderProgram, "uColor");
          
          y1 = 0.4;
+         x2 = 0.2;
          
          // Renderizamos el frame
          render();
@@ -158,15 +159,21 @@
          */
          y1 -= 0.01;
          
-         if (y1 === -1.4) {
-           y1 += 0.4;
+         if (y1 < -1.4) {
+           y1 = 1;
+         }
+         
+         x2 += 0.01;
+         
+         if (x2 > 1) {
+           x2 = -1.2;
          }
          
          // Creates a rectangle and insert data in the buffer
          drawRectangle(-0.2, y1, 0.3, 0.4, [0,0,1,1]);
          
          // Creates a rectangle and insert data in the buffer
-         drawRectangle(0.2, 0.4, 0.3, 0.4, [0,1,0,1]);
+         drawRectangle(x2, 0.4, 0.3, 0.4, [0,1,0,1]);
          
          // Unbind the buffer
          gl.bindBuffer(gl.ARRAY_BUFFER, null);
