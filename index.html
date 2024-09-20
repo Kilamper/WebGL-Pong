@@ -15,7 +15,7 @@
   </head>
 
   <body>
-    <h3 id="marcador" align="center" style="font-size: 2em"> Marcador: 0-0</h3>
+    <h3 id="marcador" align="center" style="font-size: 2em">Marcador: 0-0</h3>
     <canvas style="width: 95%" width="400" height="400" id="my_Canvas"></canvas>
 
     <!-- vertex Shader -->
@@ -49,14 +49,14 @@
       var canvas;
       var vertex_buffer;
       var colorLocation;
-      
+
       var line = {
-        x: -0.025,
+        x: -0.01,
         y: -1,
-        width: 0.05,
-        heigth: 2,
-        color: [1, 1, 1, 1]
-      }
+        width: 0.02,
+        height: 2,
+        color: [1, 1, 1, 1],
+      };
 
       var ball = {
         x: -0.05,
@@ -69,23 +69,23 @@
       };
 
       var player1 = {
-        x: -0.8,
+        x: -0.84,
         y: -0.3,
-        width: 0.1,
+        width: 0.08,
         height: 0.4,
         color: [1, 1, 1, 1],
         movement: 0,
       };
 
       var player2 = {
-        x: 0.7,
+        x: 0.76,
         y: -0.3,
-        width: 0.1,
+        width: 0.08,
         height: 0.4,
         color: [1, 1, 1, 1],
         movement: 0,
       };
-      
+
       var goal1 = 0;
       var goal2 = 0;
 
@@ -186,6 +186,8 @@
         // Bind appropriate array buffer to it
         gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer);
 
+        drawRectangle(line);
+
         // Set screen limits to players
         if (player1.y + player1.height >= 1) player1.y = 1 - player1.height;
         if (player1.y <= -1) player1.y = -1;
@@ -197,16 +199,18 @@
 
         // Set ball points zone detection
         switch (true) {
-          case (ball.x + ball.width >= 1.2): {
+          case ball.x + ball.width >= 1.2: {
             goal1 += 1;
-            document.getElementById("marcador").innerHTML = "Marcador " + goal1 + "-" + goal2;
+            document.getElementById("marcador").innerHTML =
+              "Marcador " + goal1 + "-" + goal2;
             ball.x = -0.05;
             ball.y = 0.3;
             break;
           }
-          case (ball.x <= -1.2): {
+          case ball.x <= -1.2: {
             goal2 += 1;
-            document.getElementById("marcador").innerHTML = "Marcador " + goal1 + "-" + goal2;
+            document.getElementById("marcador").innerHTML =
+              "Marcador " + goal1 + "-" + goal2;
             ball.x = -0.05;
             ball.y = 0.3;
             break;
