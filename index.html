@@ -6,11 +6,14 @@
       #my_Canvas {
         border: 5px dotted blue;
       }
+      body, html { overflow: hidden; } 
     </style>
+    <meta name="viewport" content="width=device-width, user-scalable=no">
+
   </head>
 
   <body>
-    <canvas width="400" height="400" id="my_Canvas"></canvas>
+    <canvas style="width:95%" width = "350" height = "350" id = "my_Canvas"></canvas>
 
     <!-- vertex Shader -->
     <script id="vertex-shader" type="x-shader/x-vertex">
@@ -149,7 +152,7 @@
        time_old = time;*/
 
         // Clear the canvas
-        gl.clearColor(0.8, 0.4, 0.5, 1.0);
+        gl.clearColor(0, 0, 0, 1.0);
 
         // Clear the color buffer bit
         gl.clear(gl.COLOR_BUFFER_BIT);
@@ -215,6 +218,24 @@
         }
       }
 
+      // eventos en el móvil
+      function onTouchStart(e) {
+        touchobj = e.changedTouches[0]; // reference first touch
+        prevTouchY = parseInt(touchobj.clientY);
+      }
+
+      function onTouchMove(e) {
+        touchobj = e.changedTouches[0]; // reference first touch
+        touchY = parseInt(touchobj.clientY);
+        difY = touchY - prevTouchY;
+        player1.movement = -difY * 0.005;
+        prevTouchY = touchY;
+      }
+
+      function onTouchEnd(e) {
+        player1.movement = 0;
+      }
+
       function onKeyUp(key) {
         player1.movement = 0;
       }
@@ -224,6 +245,11 @@
       // Invoke `processKey` on the `onkeydown` event
       document.onkeydown = onKeyDown;
       document.onkeyup = onKeyUp;
+
+      // listeners for mobile events
+      document.ontouchmove = onTouchMove;
+      document.ontouchstart = onTouchStart;
+      document.ontouchend = onTouchEnd;
     </script>
   </body>
 </html>
