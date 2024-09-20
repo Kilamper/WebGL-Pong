@@ -54,6 +54,14 @@
         speedY: -0.02,
       };
 
+      var player1 = {
+        x: -0.8,
+        y: -0.3,
+        width: 0.1,
+        height: 0.4,
+        color: [1, 1, 1, 1],
+      };
+
       var y1 = 0.4;
 
       /* //contexto 2D tradicional
@@ -150,12 +158,12 @@
 
         // Bind appropriate array buffer to it
         gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer);
-        
+
         if (ball.y <= -1) ball.speedY *= -1;
-        if (ball.y >= 1) ball.speedY *= -1;
-        
+        if (ball.y + ball.height >= 1) ball.speedY *= -1;
+
         if (ball.x + ball.width >= 1) ball.speedX *= -1;
-        if (ball.x + ball.width <= -1) ball.speedX *= -1;
+        if (ball.x <= -1) ball.speedX *= -1;
 
         // animate ball
         ball.x += ball.speedX;
@@ -163,10 +171,14 @@
 
         drawRectangle(ball);
 
-        // Unbind the buffer
+        // draw ball and player1
+        gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer);
+        drawRectangle(ball);
+        drawRectangle(player1);
         gl.bindBuffer(gl.ARRAY_BUFFER, null);
 
-        console.log("mi primer programa!!");
+        // Unbind the buffer
+        gl.bindBuffer(gl.ARRAY_BUFFER, null);
 
         // empezamos bucle animación
         window.requestAnimationFrame(render);
