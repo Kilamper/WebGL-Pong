@@ -49,15 +49,23 @@
       var canvas;
       var vertex_buffer;
       var colorLocation;
+      
+      var line = {
+        x: -0.025,
+        y: -1,
+        width: 0.05,
+        heigth: 2,
+        color: [1, 1, 1, 1]
+      }
 
       var ball = {
-        x: 0,
+        x: -0.05,
         y: 0.3,
         width: 0.1,
         height: 0.1,
         color: [1, 1, 1, 1],
-        speedX: 0.01,
-        speedY: -0.02,
+        speedX: 0.005,
+        speedY: -0.01,
       };
 
       var player1 = {
@@ -188,8 +196,22 @@
         if ((ball.y <= -1) | (ball.y + ball.height >= 1)) ball.speedY *= -1;
 
         // Set ball points zone detection
-        if (ball.x + ball.width >= 1) ball.speedX *= -1;
-        if (ball.x <= -1) ball.speedX *= -1;
+        switch (true) {
+          case (ball.x + ball.width >= 1.2): {
+            goal1 += 1;
+            document.getElementById("marcador").innerHTML = "Marcador " + goal1 + "-" + goal2;
+            ball.x = -0.05;
+            ball.y = 0.3;
+            break;
+          }
+          case (ball.x <= -1.2): {
+            goal2 += 1;
+            document.getElementById("marcador").innerHTML = "Marcador " + goal1 + "-" + goal2;
+            ball.x = -0.05;
+            ball.y = 0.3;
+            break;
+          }
+        }
 
         // Set ball bounce with players
         if (
