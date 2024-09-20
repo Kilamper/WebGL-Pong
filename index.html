@@ -60,6 +60,7 @@
         width: 0.1,
         height: 0.4,
         color: [1, 1, 1, 1],
+        movement: 0,
       };
 
       var y1 = 0.4;
@@ -171,11 +172,10 @@
 
         drawRectangle(ball);
 
+        player1.y += player1.movement;
+
         // draw ball and player1
-        gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer);
-        drawRectangle(ball);
         drawRectangle(player1);
-        gl.bindBuffer(gl.ARRAY_BUFFER, null);
 
         // Unbind the buffer
         gl.bindBuffer(gl.ARRAY_BUFFER, null);
@@ -199,7 +199,31 @@
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       }
 
+      // Process key events by updating global orientation values
+      function onKeyDown(key) {
+        switch (key.keyCode) {
+          // up arrow
+          case 38: {
+            player1.movement = 0.02;
+            break;
+          }
+          // down arrow
+          case 40: {
+            player1.movement = -0.02;
+            break;
+          }
+        }
+      }
+
+      function onKeyUp(key) {
+        player1.movement = 0;
+      }
+
       window.onload = init;
+
+      // Invoke `processKey` on the `onkeydown` event
+      document.onkeydown = onKeyDown;
+      document.onkeyup = onKeyUp;
     </script>
   </body>
 </html>
