@@ -13,7 +13,7 @@
   </head>
 
   <body>
-    <canvas style="width:95%" width = "350" height = "350" id = "my_Canvas"></canvas>
+    <canvas style="width:95%" width = "400" height = "400" id = "my_Canvas"></canvas>
 
     <!-- vertex Shader -->
     <script id="vertex-shader" type="x-shader/x-vertex">
@@ -48,7 +48,7 @@
       var colorLocation;
 
       var ball = {
-        x: -0.5,
+        x: 0,
         y: 0.3,
         width: 0.1,
         height: 0.1,
@@ -163,12 +163,13 @@
         // Bind appropriate array buffer to it
         gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer);
 
-        if (ball.y <= -1) ball.speedY *= -1;
+        if (ball.y <= -1) |  ball.speedY *= -1;
         if (ball.y + ball.height >= 1) ball.speedY *= -1;
 
         if (ball.x + ball.width >= 1) ball.speedX *= -1;
         if (ball.x <= -1) ball.speedX *= -1;
-
+        
+        if (ball.x <= (player1.x + player1.width) & (ball.y >= player1.y & ball.y <= (player1.y + player1.height))) ball.speedX *= -1;
         // animate ball
         ball.x += ball.speedX;
         ball.y += ball.speedY;
