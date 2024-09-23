@@ -60,7 +60,7 @@
 
       var ball = {
         x: -0.05,
-        y: -0.05,
+        y: 0.3,
         width: 0.1,
         height: 0.1,
         color: [1, 1, 1, 1],
@@ -168,8 +168,6 @@
 
         render();
       }
-      
-      let lastTime = 0;  // Variable para almacenar el tiempo del cuadro anterior
 
       function render(time) {
         /*console.log("time = "+(time-time_old)+" milisegundos");
@@ -206,7 +204,7 @@
             document.getElementById("marcador").innerHTML =
               "Marcador " + goal1 + "-" + goal2;
             ball.x = -0.05;
-            ball.y = -0.5;
+            ball.y = 0.3;
             break;
           }
           case ball.x <= -1.2: {
@@ -214,7 +212,7 @@
             document.getElementById("marcador").innerHTML =
               "Marcador " + goal1 + "-" + goal2;
             ball.x = -0.05;
-            ball.y = -0.05;
+            ball.y = 0.3;
             break;
           }
         }
