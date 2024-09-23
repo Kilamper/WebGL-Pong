@@ -60,11 +60,11 @@
 
       var ball = {
         x: -0.05,
-        y: 0.3,
+        y: -0.05,
         width: 0.1,
         height: 0.1,
         color: [1, 1, 1, 1],
-        speedX: 0.005,
+        speedX: 0.01,
         speedY: -0.01,
       };
 
@@ -90,13 +90,6 @@
       var goal2 = 0;
 
       var y1 = 0.4;
-
-      /* //contexto 2D tradicional
-      var canvas = document.getElementById('my_Canvas');
-      var context = canvas.getContext('2d');
-      context.font = '20pt Calibri';
-      context.fillStyle = 'red'
-      context.fillText('Hola',70,70);*/
 
       function init() {
         // ============ STEP 1: Creating a canvas=================
@@ -170,10 +163,6 @@
       }
 
       function render(time) {
-        /*console.log("time = "+(time-time_old)+" milisegundos");
-        console.log("     FPS = "+1000/(time-time_old));
-        time_old = time;*/
-
         // Clear the canvas
         gl.clearColor(0, 0, 0, 1.0);
 
@@ -195,7 +184,7 @@
         if (player2.y <= -1) player2.y = -1;
 
         // Set ball bounce with upper and lower walls
-        if ((ball.y <= -1) | (ball.y + ball.height >= 1)) ball.speedY *= -1;
+        if (ball.y <= -1 || ball.y + ball.height >= 1) ball.speedY *= -1;
 
         // Set ball points zone detection
         switch (true) {
@@ -224,7 +213,16 @@
           ball.y + ball.height >= player1.y &&
           ball.y <= player1.y + player1.height
         ) {
+          // Ensure the ball is not stuck inside the player
           ball.speedX *= -1;
+
+          // Adjust ball speedY based on collision point and player movement
+          let collisionPoint =
+            ball.y + ball.height / 2 - (player1.y + player1.height / 2);
+          let normalizedCollisionPoint = collisionPoint / (player1.height / 2);
+          let bounceAngle = normalizedCollisionPoint * (Math.PI / 4); // Max bounce angle of 45 degrees
+
+          ball.speedY = ball.speedX * Math.tan(bounceAngle);
         }
 
         if (
@@ -233,7 +231,16 @@
           ball.y + ball.height >= player2.y &&
           ball.y <= player2.y + player2.height
         ) {
+          // Ensure the ball is not stuck inside the player
           ball.speedX *= -1;
+
+          // Adjust ball speedY based on collision point and player movement
+          let collisionPoint =
+            ball.y + ball.height / 2 - (player2.y + player2.height / 2);
+          let normalizedCollisionPoint = collisionPoint / (player2.height / 2);
+          let bounceAngle = normalizedCollisionPoint * (Math.PI / 4); // Max bounce angle of 45 degrees
+
+          ball.speedY = ball.speedX * Math.tan(bounceAngle);
         }
 
         // animate ball
@@ -316,11 +323,11 @@
 
       function onKeyUp(key) {
         // player1
-        if ((key.keyCode == 87) | (key.keyCode == 83)) {
+        if (key.keyCode == 87 || key.keyCode == 83) {
           player1.movement = 0;
         }
         // player2
-        if ((key.keyCode <= 38) | (key.keyCode == 40)) {
+        if (key.keyCode == 38 || key.keyCode == 40) {
           player2.movement = 0;
         }
       }
