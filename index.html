@@ -224,11 +224,12 @@
           ball.y + ball.height >= player1.y &&
           ball.y <= player1.y + player1.height
         ) {
-          ball.speedX *= -1; // Rebote en X
-          // Ajuste en Y para variar el ángulo según el punto de colisión
-          let impactPoint =
-            ball.y + ball.height / 2 - (player1.y + player1.height / 2);
-          ball.speedY += impactPoint * 0.01;
+          ball.speedX *= -1;
+
+          // Adjust Y speed based on where the ball hits the player1 paddle
+          let impactPoint = ball.y - player1.y; // 0 means top, player1.height means bottom
+          let normalizedImpact = impactPoint / player1.height - 0.5; // Normalize to -0.5 to 0.5
+          ball.speedY = normalizedImpact * 0.1; // Adjust Y speed based on the impact point
         }
 
         if (
@@ -237,11 +238,12 @@
           ball.y + ball.height >= player2.y &&
           ball.y <= player2.y + player2.height
         ) {
-          ball.speedX *= -1; // Rebote en X
-          // Ajuste en Y para variar el ángulo según el punto de colisión
-          let impactPoint =
-            ball.y + ball.height / 2 - (player2.y + player2.height / 2);
-          ball.speedY += impactPoint * 0.01;
+          ball.speedX *= -1;
+
+          // Adjust Y speed based on where the ball hits the player2 paddle
+          let impactPoint = ball.y - player2.y; // 0 means top, player2.height means bottom
+          let normalizedImpact = impactPoint / player2.height - 0.5; // Normalize to -0.5 to 0.5
+          ball.speedY = normalizedImpact * 0.1; // Adjust Y speed based on the impact point
         }
 
         // animate ball
