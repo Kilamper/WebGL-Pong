@@ -11,12 +11,13 @@
         overflow: hidden;
       }
     </style>
+    <title>WebGL Pong</title>
     <meta name="viewport" content="width=device-width, user-scalable=no" />
   </head>
 
   <body>
     <h3 id="marcador" align="center" style="font-size: 2em">Marcador: 0-0</h3>
-    <canvas style="width: 90%" width="300" height="300" id="my_Canvas"></canvas>
+  <canvas style="display: block; margin: 0 auto;" id="my_Canvas"></canvas>
     <ul>
       <li>El jugador de la izquierda se controla con las teclas W y S</li>
       <li>El jugador de la derecha se controla con las teclas ↑ y ↓</li>
@@ -93,10 +94,22 @@
 
       var y1 = 0.4;
 
+      function resizeCanvas() {
+        var size = Math.min(window.innerWidth, window.innerHeight);
+        canvas.width = size;
+        canvas.height = size;
+        canvas.style.width = size + 'px';
+        canvas.style.height = size + 'px';
+        if (gl) {
+          gl.viewport(0, 0, size, size);
+        }
+      }
+
       function init() {
-        // ============ STEP 1: Creating a canvas=================
         canvas = document.getElementById("my_Canvas");
         gl = canvas.getContext("webgl2");
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
 
         //========== STEP 2: Create and compile shaders ==========
 
@@ -171,8 +184,8 @@
         // Clear the color buffer bit
         gl.clear(gl.COLOR_BUFFER_BIT);
 
-        // Set the view port
-        gl.viewport(0, 0, canvas.width, canvas.height);
+  // Set the view port
+  gl.viewport(0, 0, canvas.width, canvas.height);
 
         // Bind appropriate array buffer to it
         gl.bindBuffer(gl.ARRAY_BUFFER, vertex_buffer);
@@ -186,8 +199,14 @@
         if (player2.y <= -1) player2.y = -1;
 
         // Set ball bounce with upper and lower walls
-        if (ball.y - ball.radius <= -1 || ball.y + ball.radius >= 1)
+        if (ball.y - ball.radius <= -1) {
+          ball.y = -1 + ball.radius;
           ball.speedY *= -1;
+        }
+        if (ball.y + ball.radius >= 1) {
+          ball.y = 1 - ball.radius;
+          ball.speedY *= -1;
+        }
 
         // Set ball points zone detection
         switch (true) {
